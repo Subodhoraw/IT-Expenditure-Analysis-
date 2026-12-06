@@ -1,0 +1,23 @@
+table DimCostElement
+	lineageTag: 4a8184ff-d8f7-496d-91e6-ed8bba2cedd4
+
+	column CostElementGroup
+		dataType: string
+		lineageTag: 363efe97-3ac8-49a7-b05a-d8b326c932c5
+		summarizeBy: none
+		sourceColumn: CostElementGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCostElement = m
+		mode: import
+		source =
+				let
+				  Source = FactITExpenditure,
+				  #"Removed columns" = Table.RemoveColumns(Source, {"Region", "FiscalYear", "MonthStart", "RecordID", "BusinessArea", "ITArea", "Forecast QA Status", "Actual QA Status", "Budget QA Status", "Budget Performance", "Actual Numeric QA", "ScenarioNote", "CostCenter", "PlanAmount", "ActualAmount", "ForecastAmount", "CostDriverMetric", "CostDriverIndex", "CostDriverUnit"}),
+				  #"Removed duplicates" = Table.Distinct(#"Removed columns", {"CostElementGroup"})
+				in
+				  #"Removed duplicates"
+
+	annotation PBI_ResultType = Table
+

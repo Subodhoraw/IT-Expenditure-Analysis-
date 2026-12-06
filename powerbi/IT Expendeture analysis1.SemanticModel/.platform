@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "IT Expendeture analysis1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e6cb799b-4963-4a96-8761-8513516766a5"
+  }
+}

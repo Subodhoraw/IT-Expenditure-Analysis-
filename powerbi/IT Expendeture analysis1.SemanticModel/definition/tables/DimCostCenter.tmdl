@@ -1,0 +1,430 @@
+table DimCostCenter
+	lineageTag: f634b507-5ab2-42a1-aa35-88f1ab12fd4b
+
+	measure TotalActual = SUM(FactITExpenditure[ActualAmount])
+		lineageTag: 3aef9c20-f806-459c-b5ca-92be2e1a4aaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalPlan = SUM(FactITExpenditure[PlanAmount])
+		lineageTag: 6c332684-eb01-49c0-8904-a2805efc5df0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalVarience = [TotalActual] - [TotalPlan]
+		lineageTag: a36a0b12-897d-4221-8d25-f4c1c10a477c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actual Varience' = DIVIDE([TotalActual]-[TotalPlan],[TotalPlan],BLANK())
+		lineageTag: e1c2b84f-ecc5-4819-af13-110776cf2333
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Budget Utilization %' = DIVIDE([TotalActual],[TotalPlan],BLANK())
+		lineageTag: 75c874b6-7a34-44b6-b7e5-c75588ada9f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Actual Month' =
+			
+			CALCULATE(
+			    MAX(FactITExpenditure[MonthStart]),
+			    REMOVEFILTERS(DimDate),
+			    FactITExpenditure[Actual QA Status]
+			        = "Actual Available"
+			)
+		formatString: General Date
+		lineageTag: 624dddc3-e8c4-4a9f-aea6-e4b71d62339b
+
+	measure 'YTD Actual' =
+			
+			VAR Cutoff = [Last Actual Month]
+			
+			RETURN
+			IF(
+			    ISBLANK(Cutoff),
+			    BLANK(),
+			    CALCULATE(
+			        [TotalActual],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(
+			            DimDate[Date],
+			            DATE(YEAR(Cutoff), 1, 1),
+			            Cutoff
+			        )
+			    )
+			)
+		lineageTag: 113f5b63-502b-4129-bd64-e6c9b47d7481
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Plan' =
+			
+			VAR Cutoff = [Last Actual Month]
+			
+			RETURN
+			IF(
+			    ISBLANK(Cutoff),
+			    BLANK(),
+			    CALCULATE(
+			        [TotalPlan],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(
+			            DimDate[Date],
+			            DATE(YEAR(Cutoff), 1, 1),
+			            Cutoff
+			        )
+			    )
+			)
+		lineageTag: c11ef785-053c-46ac-99af-f1f70f5f882d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Variance' =
+			
+			[YTD Actual] - [YTD Plan]
+		lineageTag: b1c73a2d-40b3-4007-8747-759aab97dc72
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Variance %' =
+			
+			DIVIDE(
+			    [YTD Variance],
+			    [YTD Plan],
+			    BLANK()
+			)
+		lineageTag: 031db701-8312-410a-83ec-c1984d5c4d7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Budget Utilization %' =
+			
+			DIVIDE(
+			    [YTD Actual],
+			    [YTD Plan],
+			    BLANK()
+			)
+		lineageTag: 460bb532-0116-4f99-b846-9537b2f001e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Forecast' =
+			
+			SUM(FactITExpenditure[ForecastAmount])
+		formatString: 0
+		lineageTag: 7653a7c2-c6d3-4dc0-a640-be070a79cf4d
+
+	measure 'Full Year Latest Estimate' =
+			
+			[TotalActual] + [Total Forecast]
+		lineageTag: 7f83b24d-e5b5-4ce7-9654-7b53db8353be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimate vs Plan' =
+			
+			[Full Year Latest Estimate] - [TotalPlan]
+		lineageTag: e09013b7-1230-48c4-bb55-60302772f0a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimate vs Plan %' =
+			
+			DIVIDE(
+			    [Estimate vs Plan],
+			    [TotalPlan],
+			    BLANK()
+			)
+		lineageTag: 31017bd1-5710-4b44-b65e-b90f0a615929
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cost Centers' =
+			
+			COUNTROWS(
+			    VALUES(DimCostCenter[CostCenter])
+			)
+		formatString: 0
+		lineageTag: dbf7b820-d03a-485f-9dda-889f5b342840
+
+	measure 'Overspending Cost Centers' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(DimCostCenter[CostCenter]),
+			        [TotalActual] > [TotalPlan]
+			    )
+			)
+		formatString: 0
+		lineageTag: b402aa51-9e72-4737-8f6d-539e8fd73251
+
+	measure 'Previous Month Actual' =
+			
+			CALCULATE(
+			    [TotalActual],
+			    DATEADD(
+			        DimDate[Date],
+			        -1,
+			        MONTH
+			    )
+			)
+		lineageTag: 8f8453e5-c825-4e6f-a643-e12e37056bbb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MoM Variance' =
+			
+			VAR CurrentActual = [TotalActual]
+			VAR PreviousActual = [Previous Month Actual]
+			
+			RETURN
+			IF(
+			    ISBLANK(CurrentActual) ||
+			    ISBLANK(PreviousActual),
+			    BLANK(),
+			    CurrentActual - PreviousActual
+			)
+		lineageTag: 63332b0e-6605-492b-9ae3-19640e0605dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MoM Growth %' =
+			
+			DIVIDE(
+			    [MoM Variance],
+			    [Previous Month Actual],
+			    BLANK()
+			)
+		lineageTag: 4306b2fb-77fe-4e0c-abb9-b454c7019951
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previous Year Actual' =
+			
+			CALCULATE(
+			    [TotalActual],
+			    SAMEPERIODLASTYEAR(DimDate[Date])
+			)
+		lineageTag: 759ecc9a-73be-4730-b2da-b14516fa2db8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Variance' =
+			
+			VAR CurrentActual = [TotalActual]
+			VAR PreviousActual = [Previous Year Actual]
+			
+			RETURN
+			IF(
+			    ISBLANK(PreviousActual),
+			    BLANK(),
+			    CurrentActual - PreviousActual
+			)
+		lineageTag: a028d485-d708-4733-9c0b-07af06ad2288
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Growth %' =
+			
+			DIVIDE(
+			    [YoY Variance],
+			    [Previous Year Actual],
+			    BLANK()
+			)
+		lineageTag: 6df60093-50c9-4d27-8a18-d4df1287f216
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previous YTD Actual' =
+			
+			VAR CutoffDate = [Last Actual Month]
+			
+			VAR PreviousYearCutoff =
+			    EDATE(CutoffDate, -12)
+			
+			RETURN
+			IF(
+			    ISBLANK(CutoffDate),
+			    BLANK(),
+			    CALCULATE(
+			        [TotalActual],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(
+			            DimDate[Date],
+			            DATE(YEAR(PreviousYearCutoff), 1, 1),
+			            PreviousYearCutoff
+			        )
+			    )
+			)
+		lineageTag: 65175256-d227-4a25-bf0e-afe34f894a13
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD vs Previous YTD Variance' =
+			
+			[YTD Actual] - [Previous YTD Actual]
+		lineageTag: ee0f5fb5-14c6-47be-8fc0-c615df7ab59a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD vs Previous YTD Growth %' =
+			
+			DIVIDE(
+			    [YTD vs Previous YTD Variance],
+			    [Previous YTD Actual],
+			    BLANK()
+			)
+		lineageTag: ce556148-ce00-4450-87bd-ef4774085a5e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rolling 3M Monthly Average' =
+			
+			DIVIDE(
+			    [Rolling 3M Actual],
+			    3,
+			    BLANK()
+			)
+		lineageTag: 3cce7d99-2dcd-44af-a901-6924d47af60a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast WAPE' =
+			
+			VAR ComparableRows =
+			    FILTER(
+			        FactITExpenditure,
+			        NOT ISBLANK(FactITExpenditure[ActualAmount])
+			            && NOT ISBLANK(FactITExpenditure[ForecastAmount])
+			    )
+			
+			VAR AbsoluteError =
+			    SUMX(
+			        ComparableRows,
+			        ABS(
+			            FactITExpenditure[ActualAmount]
+			            - FactITExpenditure[ForecastAmount]
+			        )
+			    )
+			
+			VAR ActualTotal =
+			    SUMX(
+			        ComparableRows,
+			        FactITExpenditure[ActualAmount]
+			    )
+			
+			RETURN
+			DIVIDE(AbsoluteError, ActualTotal)
+		lineageTag: 29d2e7b2-00a9-4d17-b452-775ab115575f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Accuracy %' =
+			
+			1 - [Forecast WAPE]
+		lineageTag: ba5adf19-7358-4640-8c99-62bdf342ae32
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Annual Plan' =
+			
+			CALCULATE(
+			    [TotalPlan],
+			    REMOVEFILTERS(DimDate)
+			)
+		lineageTag: fd8eb10c-0706-4c2f-9f53-413bf7313917
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Remaining Annual Budget' =
+			
+			[Annual Plan] - [YTD Actual]
+		lineageTag: 97da3e8e-a0e7-48f5-ac6c-e2a4161bdb79
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Remaining Budget %' =
+			
+			DIVIDE(
+			    [Remaining Annual Budget],
+			    [Annual Plan],
+			    BLANK()
+			)
+		lineageTag: 08289efb-1e7b-419c-aef1-e625beb91eab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Remaining Period Forecast' =
+			
+			CALCULATE(
+			    [Total Forecast],
+			    REMOVEFILTERS(DimDate)
+			)
+		formatString: 0
+		lineageTag: 439326a4-9c5d-4c10-8e63-9b4896a9f8b8
+
+	measure 'Forecast Year-End Spend' =
+			
+			[YTD Actual] + [Remaining Period Forecast]
+		lineageTag: 7ee863b5-50ab-46c5-963f-8158d79748c3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Cost Driver Index' =
+			
+			AVERAGE(
+			    FactITExpenditure[CostDriverIndex]
+			)
+		lineageTag: dcff7dad-ca20-4b11-a825-9f0fc9f0f01e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Region
+		dataType: string
+		lineageTag: b75a8c94-16cb-4c86-b315-e098b47f939f
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessArea
+		dataType: string
+		lineageTag: e1d8ed3c-9383-4614-9e92-748e0088c561
+		summarizeBy: none
+		sourceColumn: BusinessArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITArea
+		dataType: string
+		lineageTag: d22200a9-f154-4fc8-bf2c-462cab60c30d
+		summarizeBy: none
+		sourceColumn: ITArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCenter
+		dataType: string
+		lineageTag: a1e6a1fa-6b2a-493d-b8b7-6e75bbee3815
+		summarizeBy: none
+		sourceColumn: CostCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCostCenter = m
+		mode: import
+		source =
+				let
+				  Source = #"cleaned data",
+				  #"Removed columns" = Table.RemoveColumns(Source, {"RecordID", "MonthStart", "FiscalYear", "PlanAmount", "ActualAmount", "ForecastAmount", "CostDriverMetric", "CostDriverIndex", "CostDriverUnit", "ScenarioNote", "Actual QA Status", "Forecast QA Status", "Budget QA Status", "Budget Performance", "Actual Numeric QA", "CostElementGroup"}),
+				  #"Removed errors" = Table.RemoveRowsWithErrors(#"Removed columns", {"Region", "BusinessArea", "ITArea", "CostCenter"}),
+				  #"Removed duplicates" = Table.Distinct(#"Removed errors", {"Region", "BusinessArea", "ITArea", "CostCenter"}),
+				  #"Removed duplicates 1" = Table.Distinct(#"Removed duplicates", {"Region", "BusinessArea", "ITArea", "CostCenter"}),
+				  #"Removed duplicates 2" = Table.Distinct(#"Removed duplicates 1", {"CostCenter"})
+				in
+				  #"Removed duplicates 2"
+
+	annotation PBI_ResultType = Table
+

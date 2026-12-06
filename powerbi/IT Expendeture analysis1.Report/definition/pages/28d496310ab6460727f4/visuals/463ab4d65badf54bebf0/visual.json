@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "463ab4d65badf54bebf0",
+  "position": {
+    "x": 492,
+    "y": 166,
+    "z": 13000,
+    "height": 232,
+    "width": 604,
+    "tabOrder": 11001
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned data"
+                    }
+                  },
+                  "Property": "CostElementGroup"
+                }
+              },
+              "queryRef": "cleaned data.CostElementGroup",
+              "nativeQueryRef": "CostElementGroup",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "YTD Variance"
+                }
+              },
+              "queryRef": "DimCostCenter.YTD Variance",
+              "nativeQueryRef": "YTD Variance"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimCostCenter"
+                  }
+                },
+                "Property": "YTD Variance"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Data labels'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'YTD Budget Variance by Cost Element'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "014ba8370f3558879d56",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned data"
+              }
+            },
+            "Property": "CostElementGroup"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "509420d6f5ec8465db5c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "YTD Variance"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

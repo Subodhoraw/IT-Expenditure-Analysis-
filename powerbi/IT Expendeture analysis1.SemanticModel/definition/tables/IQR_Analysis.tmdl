@@ -1,0 +1,319 @@
+table IQR_Analysis
+	lineageTag: 20160df3-0c2d-4b3a-a4ca-c93c471d496d
+
+	column ITArea
+		dataType: string
+		lineageTag: 3bcb0fb2-d6c5-4af2-964a-a4a981402f6b
+		summarizeBy: none
+		sourceColumn: ITArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 74310cb4-ebad-4239-87d2-b55dd0d5b601
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostElementGroup
+		dataType: string
+		lineageTag: 257d9c18-b74a-4d81-814d-37ac30584614
+		summarizeBy: none
+		sourceColumn: CostElementGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecordID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ced61fa-4f25-4044-8ba0-c34c392362a6
+		summarizeBy: none
+		sourceColumn: RecordID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 688e8f42-d7c4-466e-a252-a6d250fc574c
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		variation Variation
+			isDefault
+			relationship: 29af0296-f94f-4a15-b883-a57b5dc4fd5b
+			defaultHierarchy: LocalDateTable_445fc33b-19d6-439a-80a7-94db3f3c89ac.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 9998a00b-a3e8-427c-9fdf-3686d4dd7d32
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region.1'
+		dataType: string
+		lineageTag: 77fb954b-9e85-4fd2-9220-3790b4116fad
+		summarizeBy: none
+		sourceColumn: Region.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessArea
+		dataType: string
+		lineageTag: 3349ca60-fa43-4054-b5a7-f8d85bbe3a71
+		summarizeBy: none
+		sourceColumn: BusinessArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ITArea.1'
+		dataType: string
+		lineageTag: 01d92040-6299-48a1-8d5d-d57eb70b12bf
+		summarizeBy: none
+		sourceColumn: ITArea.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CostElementGroup.1'
+		dataType: string
+		lineageTag: b2ee0c73-f3ba-479c-b79c-e081aa5d3b8b
+		summarizeBy: none
+		sourceColumn: CostElementGroup.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCenter
+		dataType: string
+		lineageTag: e23e49aa-0b4a-4b19-9d6d-b51b69f293af
+		summarizeBy: none
+		sourceColumn: CostCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanAmount
+		dataType: double
+		lineageTag: 33e48c22-6edf-4dfa-8d18-ef3bed005575
+		summarizeBy: sum
+		sourceColumn: PlanAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualAmount
+		dataType: double
+		lineageTag: 0ce51cee-0629-4784-83d4-e5770f73c1ca
+		summarizeBy: sum
+		sourceColumn: ActualAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastAmount
+		dataType: string
+		lineageTag: 8669e3c4-5e6c-4f62-91f6-1fa421ad940e
+		summarizeBy: none
+		sourceColumn: ForecastAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostDriverMetric
+		dataType: string
+		lineageTag: afb01c4a-34e9-436c-8034-0216b5ff0567
+		summarizeBy: none
+		sourceColumn: CostDriverMetric
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostDriverIndex
+		dataType: double
+		lineageTag: 98bc8800-b64f-4876-87b2-1fc41f8f40c0
+		summarizeBy: sum
+		sourceColumn: CostDriverIndex
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostDriverUnit
+		dataType: string
+		lineageTag: 27c3f21c-14c4-4863-82bc-4d07b08f20b4
+		summarizeBy: none
+		sourceColumn: CostDriverUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioNote
+		dataType: string
+		lineageTag: 0825db65-f3b6-435c-9b92-f2f3b9219285
+		summarizeBy: none
+		sourceColumn: ScenarioNote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual QA Status'
+		dataType: string
+		lineageTag: 7cec9512-5af7-4a18-91d0-e96c429e0830
+		summarizeBy: none
+		sourceColumn: Actual QA Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast QA Status'
+		dataType: string
+		lineageTag: 60eaaad5-5c39-4837-aca8-32c6a2977337
+		summarizeBy: none
+		sourceColumn: Forecast QA Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget QA Status'
+		dataType: string
+		lineageTag: 0c803bbd-bdd1-4c0d-a4a4-086c020d4011
+		summarizeBy: none
+		sourceColumn: Budget QA Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Performance'
+		dataType: string
+		lineageTag: 5f0b3b2e-1888-4868-9039-472a962600b2
+		summarizeBy: none
+		sourceColumn: Budget Performance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Numeric QA'
+		dataType: string
+		lineageTag: 7e2c693d-b36c-45a5-949b-ca28e26942da
+		summarizeBy: none
+		sourceColumn: Actual Numeric QA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualVariancePct
+		dataType: string
+		lineageTag: 08fd5152-1efd-4802-a03a-c534f69d4f55
+		summarizeBy: none
+		sourceColumn: ActualVariancePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column SampleSize
+		dataType: string
+		lineageTag: 73227abd-3ccd-4537-8c40-9196ed886dbb
+		summarizeBy: none
+		sourceColumn: SampleSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column Q1
+		dataType: string
+		lineageTag: 30e067f1-bd3b-4b23-8c6d-6f13d662138c
+		summarizeBy: none
+		sourceColumn: Q1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Q3
+		dataType: string
+		lineageTag: dd2747e3-3bb6-401b-a372-c6bf7c020168
+		summarizeBy: none
+		sourceColumn: Q3
+
+		annotation SummarizationSetBy = Automatic
+
+	column IQR
+		dataType: string
+		lineageTag: a8c4c22d-0633-4abc-9dd6-441e9a0f27e7
+		summarizeBy: none
+		sourceColumn: IQR
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpperFence
+		dataType: string
+		lineageTag: ba94ca50-69de-4e59-98a4-7be7f064b8cc
+		summarizeBy: none
+		sourceColumn: UpperFence
+
+		annotation SummarizationSetBy = Automatic
+
+	column LowerFence
+		dataType: string
+		lineageTag: 7b1a662b-ffb7-4885-9cd0-043570cd0d6a
+		summarizeBy: none
+		sourceColumn: LowerFence
+
+		annotation SummarizationSetBy = Automatic
+
+	partition IQR_Analysis = m
+		mode: import
+		source =
+				let
+				  Source = #"cleaned data",
+				  #"Added custom" = Table.AddColumn(Source, "ActualVariancePct", each if [ActualAmount] = null
+				    or [PlanAmount] = null
+				    or [PlanAmount] <= 0
+				then null
+				else
+				    ([ActualAmount] - [PlanAmount])
+				    / [PlanAmount]),
+				  #"Grouped rows" = Table.Group(#"Added custom", {"ITArea", "Region", "CostElementGroup"}, {{"GroupRows", each _, type nullable table[RecordID = nullable Int64.Type, MonthStart = nullable date, FiscalYear = nullable Int64.Type, Region = nullable text, BusinessArea = nullable text, ITArea = nullable text, CostElementGroup = nullable text, CostCenter = nullable text, PlanAmount = nullable number, ActualAmount = nullable number, ForecastAmount = any, CostDriverMetric = nullable text, CostDriverIndex = nullable number, CostDriverUnit = nullable text, ScenarioNote = nullable text, #"Actual QA Status" = any, #"Forecast QA Status" = any, #"Budget QA Status" = any, #"Budget Performance" = any, #"Actual Numeric QA" = any, ActualVariancePct = any]}}),
+				  #"Added custom 1" = Table.AddColumn(#"Grouped rows", "IQR_Stats", each let
+				    Values =
+				        List.RemoveNulls(
+				            Table.Column(
+				                [GroupRows],
+				                "ActualVariancePct"
+				            )
+				        ),
+				
+				    SampleSize = List.Count(Values),
+				
+				    Q1 = if SampleSize >= 4
+				         then List.Percentile(Values, 0.25)
+				         else null,
+				
+				    Q3 = if SampleSize >= 4
+				         then List.Percentile(Values, 0.75)
+				         else null,
+				
+				    IQR = if Q1 = null or Q3 = null
+				          then null
+				          else Q3 - Q1,
+				
+				    Upper = if IQR = null
+				            then null
+				            else Q3 + (1.5 * IQR),
+				
+				    Lower = if IQR = null
+				            then null
+				            else Q1 - (1.5 * IQR)
+				
+				in
+				    [
+				        SampleSize = SampleSize,
+				        Q1 = Q1,
+				        Q3 = Q3,
+				        IQR = IQR,
+				        UpperFence = Upper,
+				        LowerFence = Lower
+				    ]),
+				  #"Expanded GroupRows" = Table.ExpandTableColumn(#"Added custom 1", "GroupRows", {"RecordID", "MonthStart", "FiscalYear", "Region", "BusinessArea", "ITArea", "CostElementGroup", "CostCenter", "PlanAmount", "ActualAmount", "ForecastAmount", "CostDriverMetric", "CostDriverIndex", "CostDriverUnit", "ScenarioNote", "Actual QA Status", "Forecast QA Status", "Budget QA Status", "Budget Performance", "Actual Numeric QA", "ActualVariancePct"}, {"RecordID", "MonthStart", "FiscalYear", "Region.1", "BusinessArea", "ITArea.1", "CostElementGroup.1", "CostCenter", "PlanAmount", "ActualAmount", "ForecastAmount", "CostDriverMetric", "CostDriverIndex", "CostDriverUnit", "ScenarioNote", "Actual QA Status", "Forecast QA Status", "Budget QA Status", "Budget Performance", "Actual Numeric QA", "ActualVariancePct"}),
+				  #"Expanded IQR_Stats 2" = Table.ExpandRecordColumn(#"Expanded GroupRows", "IQR_Stats", {"SampleSize", "Q1", "Q3", "IQR", "UpperFence", "LowerFence"}, {"SampleSize", "Q1", "Q3", "IQR", "UpperFence", "LowerFence"})
+				in
+				  #"Expanded IQR_Stats 2"
+
+	annotation PBI_ResultType = Table
+

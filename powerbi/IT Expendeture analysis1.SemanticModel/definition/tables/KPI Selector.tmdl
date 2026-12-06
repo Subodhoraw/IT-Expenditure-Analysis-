@@ -1,0 +1,129 @@
+table 'KPI Selector'
+	lineageTag: 880b4237-2e97-4279-a9a1-f1d735bf8341
+
+	measure 'Year-End Forecast Variance' =
+			
+			[Forecast Year-End Spend] - [Annual Plan]
+		lineageTag: 70233ccd-b565-4581-a272-0544eae20976
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Year-End Forecast Variance %' =
+			
+			DIVIDE(
+			    [Year-End Forecast Variance],
+			    [Annual Plan],
+			    BLANK()
+			)
+		lineageTag: d9cb4600-146b-421d-ac7b-40955b195038
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Financial KPI' =
+			
+			VAR SelectedKPI =
+			    SELECTEDVALUE(
+			        'KPI Selector'[KPI],
+			        "YTD Actual"
+			    )
+			
+			RETURN
+			SWITCH(
+			    SelectedKPI,
+			
+			    "YTD Actual", [YTD Actual],
+			
+			    "YTD Plan", [YTD Plan],
+			
+			    "YTD Variance", [YTD Variance],
+			
+			    "YTD Variance %", [YTD Variance %],
+			
+			    "YTD Budget Utilization %",
+			        [YTD Budget Utilization %],
+			
+			    "Remaining Annual Budget",
+			        [Remaining Annual Budget],
+			
+			    "Remaining Budget %",
+			        [Remaining Budget %],
+			
+			    "Forecast Year-End Spend",
+			        [Forecast Year-End Spend],
+			
+			    "Year-End Forecast Variance",
+			        [Year-End Forecast Variance],
+			
+			    "Year-End Forecast Variance %",
+			        [Year-End Forecast Variance %],
+			
+			    BLANK()
+			)
+		lineageTag: 302b0c49-2271-4bf6-a553-93f7f6743756
+
+		formatStringDefinition =
+				VAR SelectedKPI =
+				    SELECTEDVALUE(
+				        'KPI Selector'[KPI],
+				        "YTD Actual"
+				    )
+				
+				RETURN
+				SWITCH(
+				    SelectedKPI,
+				
+				    "YTD Variance %",
+				        "0.00%;-0.00%;0.00%",
+				
+				    "YTD Budget Utilization %",
+				        "0.00%",
+				
+				    "Remaining Budget %",
+				        "0.00%",
+				
+				    "Year-End Forecast Variance %",
+				        "0.00%;-0.00%;0.00%",
+				
+				    "$#,##0.00;($#,##0.00);-"
+				)
+
+	column KPI
+		lineageTag: afaba112-69d1-462c-bc59-6ff9a063eda5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [KPI]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: 3a7ca55d-21c5-44ff-9388-30843ed22ff0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Selector' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "KPI", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"YTD Actual", 1},
+				        {"YTD Plan", 2},
+				        {"YTD Variance", 3},
+				        {"YTD Variance %", 4},
+				        {"YTD Budget Utilization %", 5},
+				        {"Remaining Annual Budget", 6},
+				        {"Remaining Budget %", 7},
+				        {"Forecast Year-End Spend", 8},
+				        {"Year-End Forecast Variance", 9},
+				        {"Year-End Forecast Variance %", 10}
+				    }
+				)
+
+	annotation PBI_Id = 63c9c28ca53d485e8cde01c988fc6679
+

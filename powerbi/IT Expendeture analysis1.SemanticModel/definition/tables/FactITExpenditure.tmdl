@@ -1,0 +1,187 @@
+table FactITExpenditure
+	lineageTag: aec5363e-ad30-46c3-ba66-16c9771d45b5
+
+	column RecordID
+		dataType: int64
+		formatString: 0
+		lineageTag: 24308b0f-8c24-4dd5-9c97-ecb50855c315
+		summarizeBy: none
+		sourceColumn: RecordID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ed7522ac-f22c-4e32-90f1-5567bb6c2926
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 62916809-7dd6-4b80-92c4-574f9f5fb837
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: e44f7095-9499-475b-a1b8-0f67150fa0d3
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessArea
+		dataType: string
+		lineageTag: 87ad6c47-b0f5-465a-866b-dbe85f8494c4
+		summarizeBy: none
+		sourceColumn: BusinessArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITArea
+		dataType: string
+		lineageTag: 078e0920-b916-48bb-97be-e6f5c8509c35
+		summarizeBy: none
+		sourceColumn: ITArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostElementGroup
+		dataType: string
+		lineageTag: 49dac0e1-4995-4e97-83c1-e6e895ef175f
+		summarizeBy: none
+		sourceColumn: CostElementGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCenter
+		dataType: string
+		lineageTag: 3075aded-2f8b-4fff-896c-16b1fed4e255
+		summarizeBy: none
+		sourceColumn: CostCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanAmount
+		dataType: double
+		lineageTag: 15998b81-33dd-45c0-b38f-522a85b90510
+		summarizeBy: sum
+		sourceColumn: PlanAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualAmount
+		dataType: double
+		lineageTag: f326fd26-183f-465d-80d1-4d76b4b5e659
+		summarizeBy: sum
+		sourceColumn: ActualAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastAmount
+		dataType: double
+		lineageTag: d1065114-2578-4448-9122-b11b72b70bf2
+		summarizeBy: sum
+		sourceColumn: ForecastAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostDriverMetric
+		dataType: string
+		lineageTag: f3bfaa4b-4dfe-44bf-b509-c076736f422c
+		summarizeBy: none
+		sourceColumn: CostDriverMetric
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostDriverIndex
+		dataType: double
+		lineageTag: 681d5061-7845-4420-a6ac-c794b20cbafe
+		summarizeBy: sum
+		sourceColumn: CostDriverIndex
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostDriverUnit
+		dataType: string
+		lineageTag: 518f988d-d52d-4212-b449-ed4398532146
+		summarizeBy: none
+		sourceColumn: CostDriverUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioNote
+		dataType: string
+		lineageTag: bfd8e826-e68c-4ca2-80df-77c36df04246
+		summarizeBy: none
+		sourceColumn: ScenarioNote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual QA Status'
+		dataType: string
+		lineageTag: 60a9cdd0-4b09-448a-8fa6-24de3c513703
+		summarizeBy: none
+		sourceColumn: Actual QA Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast QA Status'
+		dataType: string
+		lineageTag: f452003e-5b92-4ba6-93d2-8ef0c3dbf82d
+		summarizeBy: none
+		sourceColumn: Forecast QA Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget QA Status'
+		dataType: string
+		lineageTag: c89c2f3c-f24c-4226-a148-e49a9cda6026
+		summarizeBy: none
+		sourceColumn: Budget QA Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Performance'
+		dataType: string
+		lineageTag: a795d339-19aa-4d83-8ff0-7e5cee1c8ed7
+		summarizeBy: none
+		sourceColumn: Budget Performance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Numeric QA'
+		dataType: string
+		lineageTag: 91773a10-039c-4300-a0dc-ffea6bb798ef
+		summarizeBy: none
+		sourceColumn: Actual Numeric QA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactITExpenditure = m
+		mode: import
+		source =
+				let
+				  Source = #"cleaned data",
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"ForecastAmount", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

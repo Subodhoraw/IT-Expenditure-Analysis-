@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["cleaned data","IQR_Analysis","FactITExpenditure","DimCostElement","DimCostCenter"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'cleaned data'
+ref table DateTableTemplate_940c0329-955c-4a25-bedc-86073f063130
+ref table LocalDateTable_e8b3074b-7d69-4382-a4ce-3d98c518535b
+ref table IQR_Analysis
+ref table LocalDateTable_445fc33b-19d6-439a-80a7-94db3f3c89ac
+ref table FactITExpenditure
+ref table DimCostElement
+ref table DimDate
+ref table DimCostCenter
+ref table LocalDateTable_224bb1f2-407c-42b6-ba81-eb6b103cca04
+ref table LocalDateTable_52ef0b45-450a-478a-b1c5-c68f75bc3bea
+ref table 'KPI Selector'
+
+ref cultureInfo en-US
+

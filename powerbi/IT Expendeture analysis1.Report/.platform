@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "IT Expendeture analysis1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8d878bce-76af-4fb0-9318-8e3e1a6fa912"
+  }
+}

@@ -1,0 +1,116 @@
+table DimDate
+	lineageTag: 18758200-5ded-47a8-8a51-995216635d2c
+
+	measure 'Rolling 3M Actual' =
+			
+			VAR EndDate =
+			    MAX(DimDate[Date])
+			
+			VAR DateWindow =
+			    DATESINPERIOD(
+			        DimDate[Date],
+			        EndDate,
+			        -3,
+			        MONTH
+			    )
+			
+			RETURN
+			CALCULATE(
+			    [Total Cost Centers],
+			    REMOVEFILTERS(DimDate),
+			    DateWindow
+			)
+		formatString: 0
+		lineageTag: 9b4559bd-596a-4e44-bc10-055d7957f462
+
+	column Date
+		formatString: General Date
+		lineageTag: b72c2053-00e3-47b6-b4cf-0175ac212c7f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 2e1f223f-f7da-4372-b6ee-385e9bd72b51
+			defaultHierarchy: LocalDateTable_224bb1f2-407c-42b6-ba81-eb6b103cca04.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: c9b094bc-8f2c-4d06-b725-774aa36e5290
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		formatString: 0
+		lineageTag: 4e64fc3f-6dfd-4198-9514-5db6bb23be18
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MonthNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		lineageTag: 83a0736f-66b6-450c-a255-fcaf8f4cb5bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 71c5c4b4-437d-4d41-8f52-af947cf4e55b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStart
+		formatString: General Date
+		lineageTag: 6adcaa8c-f03f-40ef-9b27-8a35217b13ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthStart]
+
+		variation Variation
+			isDefault
+			relationship: e792ea56-ce70-48f9-9eb6-9e7d805aabbc
+			defaultHierarchy: LocalDateTable_52ef0b45-450a-478a-b1c5-c68f75bc3bea.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort
+		lineageTag: 56422af2-e29e-4a7d-a3d7-adc97dd41bcf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthShort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(
+				        DATE(2024, 1, 1),
+				        DATE(2025, 12, 31)
+				    ),
+				    "Year", YEAR([Date]),
+				    "MonthNumber", MONTH([Date]),
+				    "MonthName", FORMAT([Date], "MMMM"),
+				    "MonthShort", FORMAT([Date], "MMM"),
+				    "Quarter", "Q" & FORMAT([Date], "Q"),
+				    "MonthStart",
+				        DATE(YEAR([Date]), MONTH([Date]), 1)
+				)
+
+	annotation PBI_Id = 0dcf8ca72a1044408093164ccb14f207
+

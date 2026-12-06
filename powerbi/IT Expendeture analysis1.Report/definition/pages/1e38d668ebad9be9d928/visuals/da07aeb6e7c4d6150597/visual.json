@@ -1,0 +1,502 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "da07aeb6e7c4d6150597",
+  "position": {
+    "x": 533.10641719291777,
+    "y": 559.864654349319,
+    "z": 10000,
+    "height": 446.65672791839057,
+    "width": 1321.4452503392017,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned data"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "cleaned data.Region",
+              "nativeQueryRef": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned data"
+                    }
+                  },
+                  "Property": "BusinessArea"
+                }
+              },
+              "queryRef": "cleaned data.BusinessArea",
+              "nativeQueryRef": "BusinessArea"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned data"
+                    }
+                  },
+                  "Property": "ITArea"
+                }
+              },
+              "queryRef": "cleaned data.ITArea",
+              "nativeQueryRef": "ITArea"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned data"
+                    }
+                  },
+                  "Property": "CostElementGroup"
+                }
+              },
+              "queryRef": "cleaned data.CostElementGroup",
+              "nativeQueryRef": "CostElementGroup"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned data"
+                    }
+                  },
+                  "Property": "CostDriverUnit"
+                }
+              },
+              "queryRef": "cleaned data.CostDriverUnit",
+              "nativeQueryRef": "CostDriverUnit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "CostCenter"
+                }
+              },
+              "queryRef": "DimCostCenter.CostCenter",
+              "nativeQueryRef": "CostCenter"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "Average Cost Driver Index"
+                }
+              },
+              "queryRef": "DimCostCenter.Average Cost Driver Index",
+              "nativeQueryRef": "Average Cost Driver Index"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "TotalActual"
+                }
+              },
+              "queryRef": "DimCostCenter.TotalActual",
+              "nativeQueryRef": "TotalActual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "TotalPlan"
+                }
+              },
+              "queryRef": "DimCostCenter.TotalPlan",
+              "nativeQueryRef": "TotalPlan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "TotalVarience"
+                }
+              },
+              "queryRef": "DimCostCenter.TotalVarience",
+              "nativeQueryRef": "TotalVarience"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "outlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a22d94d2d8d04ce56c71",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned data"
+              }
+            },
+            "Property": "CostDriverMetric"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "cleaned data",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "c"
+                          }
+                        },
+                        "Property": "CostDriverMetric"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Labor hours index'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "f01c7e6fc4b6776ecec2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned data"
+              }
+            },
+            "Property": "Region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f72d71fa461bfed82576",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned data"
+              }
+            },
+            "Property": "BusinessArea"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d2effb07fa5314888712",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned data"
+              }
+            },
+            "Property": "ITArea"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c8e8af4d3c4bbdc0b75a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned data"
+              }
+            },
+            "Property": "CostElementGroup"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "98b02a9242ff854a6aaa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "CostCenter"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c211975d4123705d60a5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "Average Cost Driver Index"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f47f8cd3e21d04846d76",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned data"
+              }
+            },
+            "Property": "CostDriverUnit"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6d1aaf900feb8d000769",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "TotalActual"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3ec31c35baf60f7fc005",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "TotalPlan"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b8a2feb57842d1d20358",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "TotalVarience"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "project_name": "IT Expenditure Analysis",
+  "data_type": "synthetic training data",
+  "fiscal_year": 2025,
+  "clean_rows": 4800,
+  "raw_rows": 4803,
+  "historical_actual_missing": 6,
+  "powerbi_source_included": false,
+  "root_cause_cases": 4
+}

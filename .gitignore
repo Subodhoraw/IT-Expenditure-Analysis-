@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+# Prefer Power BI Project (.pbip) source files for version control.
+# Uncomment the next line if you decide not to commit a PBIX binary.
+# *.pbix
+# Exclude Power BI local cache and user-specific settings.
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+outputs/*.tmp

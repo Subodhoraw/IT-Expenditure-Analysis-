@@ -1,0 +1,246 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9a9f2145acbdef27b8ba",
+  "position": {
+    "x": 1114,
+    "y": 678,
+    "z": 14000,
+    "height": 306,
+    "width": 788,
+    "tabOrder": 11002
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned data"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "cleaned data.Region",
+              "nativeQueryRef": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "BusinessArea"
+                }
+              },
+              "queryRef": "DimCostCenter.BusinessArea",
+              "nativeQueryRef": "BusinessArea"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "ITArea"
+                }
+              },
+              "queryRef": "DimCostCenter.ITArea",
+              "nativeQueryRef": "ITArea"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactITExpenditure"
+                    }
+                  },
+                  "Property": "CostElementGroup"
+                }
+              },
+              "queryRef": "FactITExpenditure.CostElementGroup",
+              "nativeQueryRef": "CostElementGroup"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "YTD Actual"
+                }
+              },
+              "queryRef": "DimCostCenter.YTD Actual",
+              "nativeQueryRef": "YTD Actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "YTD Plan"
+                }
+              },
+              "queryRef": "DimCostCenter.YTD Plan",
+              "nativeQueryRef": "YTD Plan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCostCenter"
+                    }
+                  },
+                  "Property": "YTD Variance"
+                }
+              },
+              "queryRef": "DimCostCenter.YTD Variance",
+              "nativeQueryRef": "YTD Variance"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Management Root-Cause Investigation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "51d925dbcf075b201b59",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned data"
+              }
+            },
+            "Property": "Region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b9e3b8b646f933912200",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "BusinessArea"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0878ebb96a4da5ad092f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "ITArea"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1eb78ce24bb9d4ae8191",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactITExpenditure"
+              }
+            },
+            "Property": "CostElementGroup"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7e20d5e5f0357cecb047",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "YTD Actual"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fdd7d7c9ace8d5e00db4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "YTD Plan"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6158033da473ef0822d7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCostCenter"
+              }
+            },
+            "Property": "YTD Variance"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

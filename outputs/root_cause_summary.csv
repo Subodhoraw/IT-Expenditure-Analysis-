@@ -1,0 +1,5 @@
+Segment,Plan,Actual,Variance,VariancePct,DriverMetric,AverageCostDriverIndex,ObservedRowsWithActual
+Europe | Shared Services | May-Sep,1585930.5299999998,1992598.6100000003,406668.08000000054,0.25642237935857165,Vendor rate index,1.25284,100
+APAC | Infrastructure | Internal Labor | Jul-Sep,410196.06,486815.02999999997,76618.96999999997,0.18678621632787007,Labor hours index,1.1725833333333333,12
+North America | Business Applications | Software & Licenses | Apr-Sep,455830.47000000003,328854.75,-126975.72000000003,-0.2785590879872511,Active license utilization,0.63125,24
+LATAM | Infrastructure | Cloud & Infrastructure | Aug-Sep,146285.03999999998,194283.21000000002,47998.17000000004,0.32811400263485624,Cloud consumption index,1.328625,8

@@ -1,0 +1,322 @@
+/*
+IT Expenditure Analysis — DAX reference
+Model tables used in the Power BI report:
+  FactITExpenditure, DimDate, DimCostCenter, DimCostElement, KPI Selector
+The measure names below align with the report screenshots.
+*/
+
+-- 1) Base financial measures
+TotalActual =
+SUM ( FactITExpenditure[ActualAmount] )
+
+TotalPlan =
+SUM ( FactITExpenditure[PlanAmount] )
+
+TotalForecast =
+SUM ( FactITExpenditure[ForecastAmount] )
+
+TotalVariance =
+[TotalActual] - [TotalPlan]
+
+Actual Variance % =
+DIVIDE ( [TotalVariance], [TotalPlan], BLANK() )
+
+Budget Utilization % =
+DIVIDE ( [TotalActual], [TotalPlan], BLANK() )
+
+-- 2) Latest actual reporting month
+Last Actual Month =
+CALCULATE (
+    MAX ( FactITExpenditure[MonthStart] ),
+    REMOVEFILTERS ( DimDate ),
+    FactITExpenditure[ActualAmount] <> BLANK()
+)
+
+-- 3) Matched-period YTD measures
+YTD Actual =
+VAR CutoffDate = [Last Actual Month]
+RETURN
+    IF (
+        ISBLANK ( CutoffDate ),
+        BLANK(),
+        CALCULATE (
+            [TotalActual],
+            REMOVEFILTERS ( DimDate ),
+            DATESBETWEEN (
+                DimDate[Date],
+                DATE ( YEAR ( CutoffDate ), 1, 1 ),
+                CutoffDate
+            )
+        )
+    )
+
+YTD Plan =
+VAR CutoffDate = [Last Actual Month]
+RETURN
+    IF (
+        ISBLANK ( CutoffDate ),
+        BLANK(),
+        CALCULATE (
+            [TotalPlan],
+            REMOVEFILTERS ( DimDate ),
+            DATESBETWEEN (
+                DimDate[Date],
+                DATE ( YEAR ( CutoffDate ), 1, 1 ),
+                CutoffDate
+            )
+        )
+    )
+
+YTD Variance =
+[YTD Actual] - [YTD Plan]
+
+YTD Variance % =
+DIVIDE ( [YTD Variance], [YTD Plan], BLANK() )
+
+YTD Budget Utilization % =
+DIVIDE ( [YTD Actual], [YTD Plan], BLANK() )
+
+-- 4) Month-over-month
+Previous Month Actual =
+CALCULATE (
+    [TotalActual],
+    DATEADD ( DimDate[Date], -1, MONTH )
+)
+
+MoM Variance =
+VAR CurrentActual = [TotalActual]
+VAR PreviousActual = [Previous Month Actual]
+RETURN
+    IF (
+        ISBLANK ( CurrentActual ) || ISBLANK ( PreviousActual ),
+        BLANK(),
+        CurrentActual - PreviousActual
+    )
+
+MoM Growth % =
+DIVIDE ( [MoM Variance], [Previous Month Actual], BLANK() )
+
+-- 5) Year-over-year (requires prior-year Actuals)
+Previous Year Actual =
+CALCULATE (
+    [TotalActual],
+    SAMEPERIODLASTYEAR ( DimDate[Date] )
+)
+
+YoY Variance =
+IF (
+    ISBLANK ( [Previous Year Actual] ),
+    BLANK(),
+    [TotalActual] - [Previous Year Actual]
+)
+
+YoY Growth % =
+DIVIDE ( [YoY Variance], [Previous Year Actual], BLANK() )
+
+-- 6) Previous YTD (requires 2024 Actuals for this comparison)
+Previous YTD Actual =
+VAR CutoffDate = [Last Actual Month]
+VAR PreviousCutoff = EDATE ( CutoffDate, -12 )
+RETURN
+    IF (
+        ISBLANK ( CutoffDate ),
+        BLANK(),
+        CALCULATE (
+            [TotalActual],
+            REMOVEFILTERS ( DimDate ),
+            DATESBETWEEN (
+                DimDate[Date],
+                DATE ( YEAR ( PreviousCutoff ), 1, 1 ),
+                PreviousCutoff
+            )
+        )
+    )
+
+YTD vs Previous YTD Variance =
+IF (
+    ISBLANK ( [Previous YTD Actual] ),
+    BLANK(),
+    [YTD Actual] - [Previous YTD Actual]
+)
+
+YTD vs Previous YTD Growth % =
+DIVIDE ( [YTD vs Previous YTD Variance], [Previous YTD Actual], BLANK() )
+
+-- 7) Rolling three-month Actual (requires a contiguous daily DimDate table)
+Rolling 3M Actual =
+VAR EndDate = MAX ( DimDate[Date] )
+VAR WindowEnd = EOMONTH ( EndDate, 0 )
+VAR WindowStart = EOMONTH ( EndDate, -3 ) + 1
+VAR WindowDates =
+    DATESBETWEEN ( DimDate[Date], WindowStart, WindowEnd )
+VAR MonthsAvailable =
+    CALCULATE (
+        DISTINCTCOUNT ( DimDate[MonthStart] ),
+        REMOVEFILTERS ( DimDate ),
+        WindowDates
+    )
+RETURN
+    IF (
+        ISBLANK ( EndDate ) || MonthsAvailable < 3,
+        BLANK(),
+        CALCULATE (
+            [TotalActual],
+            REMOVEFILTERS ( DimDate ),
+            WindowDates
+        )
+    )
+
+Rolling 3M Monthly Average =
+DIVIDE ( [Rolling 3M Actual], 3, BLANK() )
+
+-- 8) Forecast accuracy (requires overlapping Actual and Forecast observations)
+Forecast WAPE =
+VAR ComparableRows =
+    FILTER (
+        FactITExpenditure,
+        NOT ISBLANK ( FactITExpenditure[ActualAmount] )
+            && NOT ISBLANK ( FactITExpenditure[ForecastAmount] )
+    )
+VAR AbsoluteError =
+    SUMX (
+        ComparableRows,
+        ABS ( FactITExpenditure[ActualAmount] - FactITExpenditure[ForecastAmount] )
+    )
+VAR ActualBase =
+    SUMX ( ComparableRows, FactITExpenditure[ActualAmount] )
+RETURN
+    IF (
+        COUNTROWS ( ComparableRows ) = 0,
+        BLANK(),
+        DIVIDE ( AbsoluteError, ActualBase, BLANK() )
+    )
+
+Forecast Accuracy % =
+VAR ErrorRate = [Forecast WAPE]
+RETURN
+    IF ( ISBLANK ( ErrorRate ), BLANK(), 1 - ErrorRate )
+
+-- 9) Annual budget and year-end outlook (FY2025)
+Annual Plan =
+CALCULATE (
+    [TotalPlan],
+    REMOVEFILTERS ( DimDate ),
+    DimDate[Year] = 2025
+)
+
+Remaining Annual Budget =
+[Annual Plan] - [YTD Actual]
+
+Remaining Budget % =
+DIVIDE ( [Remaining Annual Budget], [Annual Plan], BLANK() )
+
+Remaining Period Forecast =
+CALCULATE (
+    [TotalForecast],
+    REMOVEFILTERS ( DimDate ),
+    DimDate[Year] = 2025
+)
+
+Forecast Year-End Spend =
+[YTD Actual] + [Remaining Period Forecast]
+
+Year-End Forecast Variance =
+[Forecast Year-End Spend] - [Annual Plan]
+
+Year-End Forecast Variance % =
+DIVIDE ( [Year-End Forecast Variance], [Annual Plan], BLANK() )
+
+-- 10) Driver-specific measures. Use the appropriate one with the relevant
+--    Region / IT Area / Cost Element / date scope.
+Average Cost Driver Index =
+AVERAGE ( FactITExpenditure[CostDriverIndex] )
+
+Vendor Rate Index =
+CALCULATE (
+    AVERAGE ( FactITExpenditure[CostDriverIndex] ),
+    FactITExpenditure[CostDriverMetric] = "Vendor rate index"
+)
+
+Labor Hours Index =
+CALCULATE (
+    AVERAGE ( FactITExpenditure[CostDriverIndex] ),
+    FactITExpenditure[CostDriverMetric] = "Labor hours index"
+)
+
+License Utilization Index =
+CALCULATE (
+    AVERAGE ( FactITExpenditure[CostDriverIndex] ),
+    FactITExpenditure[CostDriverMetric] = "Active license utilization"
+)
+
+Cloud Consumption Index =
+CALCULATE (
+    AVERAGE ( FactITExpenditure[CostDriverIndex] ),
+    FactITExpenditure[CostDriverMetric] = "Cloud consumption index"
+)
+
+Overspending Cost Centers =
+COUNTROWS (
+    FILTER (
+        VALUES ( DimCostCenter[CostCenter] ),
+        [YTD Actual] > [YTD Plan]
+    )
+)
+
+-- 11) Dynamic KPI selector table (create as a New Table, not a measure)
+-- KPI Selector =
+-- DATATABLE (
+--   "KPI", STRING, "SortOrder", INTEGER,
+--   {
+--     {"YTD Actual", 1}, {"YTD Plan", 2}, {"YTD Variance", 3},
+--     {"YTD Variance %", 4}, {"YTD Budget Utilization %", 5},
+--     {"Remaining Annual Budget", 6}, {"Remaining Budget %", 7},
+--     {"Forecast Year-End Spend", 8}, {"Year-End Forecast Variance", 9},
+--     {"Year-End Forecast Variance %", 10}
+--   }
+-- )
+-- Keep KPI Selector disconnected from the fact/dimension tables.
+
+Selected Financial KPI =
+VAR SelectedKPI =
+    SELECTEDVALUE ( 'KPI Selector'[KPI], "YTD Actual" )
+RETURN
+    SWITCH (
+        SelectedKPI,
+        "YTD Actual", [YTD Actual],
+        "YTD Plan", [YTD Plan],
+        "YTD Variance", [YTD Variance],
+        "YTD Variance %", [YTD Variance %],
+        "YTD Budget Utilization %", [YTD Budget Utilization %],
+        "Remaining Annual Budget", [Remaining Annual Budget],
+        "Remaining Budget %", [Remaining Budget %],
+        "Forecast Year-End Spend", [Forecast Year-End Spend],
+        "Year-End Forecast Variance", [Year-End Forecast Variance],
+        "Year-End Forecast Variance %", [Year-End Forecast Variance %],
+        BLANK()
+    )
+
+-- Dynamic format string expression for Selected Financial KPI:
+-- Set Measure tools > Format > Dynamic, then use this expression.
+-- VAR SelectedKPI = SELECTEDVALUE ( 'KPI Selector'[KPI] )
+-- RETURN SWITCH (
+--   SelectedKPI,
+--   "YTD Variance %", "0.00%;-0.00%;0.00%",
+--   "YTD Budget Utilization %", "0.00%",
+--   "Remaining Budget %", "0.00%",
+--   "Year-End Forecast Variance %", "0.00%;-0.00%;0.00%",
+--   "$#,##0.00;($#,##0.00);-"
+-- )
+
+/*
+Model notes:
+- Use a Date table covering 2024-01-01 to 2025-12-31 for future YoY comparisons.
+- Mark DimDate as the Date table and relate DimDate[Date] (1) to
+  FactITExpenditure[MonthStart] (*), using single-direction filtering.
+- The current file has 2025 data only. YoY / Previous YTD will be BLANK.
+- Forecast and Actual observations do not overlap in the current dataset;
+  Forecast WAPE / Accuracy therefore correctly return BLANK.
+- CostDriverIndex is not additive. Do not SUM it or average unlike metrics
+  together; use a driver filter or a driver-specific measure.
+- Six Jan-Sep ActualAmount values are missing and are not imputed.
+*/

@@ -1,0 +1,54 @@
+relationship a40174ee-0dda-4d34-bb7e-bb76a81426a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'cleaned data'.MonthStart
+	toColumn: LocalDateTable_e8b3074b-7d69-4382-a4ce-3d98c518535b.Date
+
+relationship 29af0296-f94f-4a15-b883-a57b5dc4fd5b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: IQR_Analysis.MonthStart
+	toColumn: LocalDateTable_445fc33b-19d6-439a-80a7-94db3f3c89ac.Date
+
+relationship AutoDetected_63040f6c-20f6-47de-91df-ca34697ca42c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: IQR_Analysis.RecordID
+	toColumn: 'cleaned data'.RecordID
+
+relationship AutoDetected_6535812e-675c-402a-9757-c5f8c25fa2c7
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: IQR_Analysis.RecordID
+	toColumn: FactITExpenditure.RecordID
+
+relationship AutoDetected_641092a7-b654-475b-9615-bd85924499f8
+	fromColumn: 'cleaned data'.CostElementGroup
+	toColumn: DimCostElement.CostElementGroup
+
+relationship AutoDetected_77ddfbea-4dd2-4557-b60e-24eea7cf3d6d
+	isActive: false
+	fromColumn: IQR_Analysis.CostElementGroup
+	toColumn: DimCostElement.CostElementGroup
+
+relationship AutoDetected_b1094660-9e70-41b1-b402-3fa990615468
+	isActive: false
+	fromColumn: FactITExpenditure.CostElementGroup
+	toColumn: DimCostElement.CostElementGroup
+
+relationship cab5036a-b154-5a6a-0a6f-27f7dd4c4619
+	fromColumn: FactITExpenditure.CostCenter
+	toColumn: DimCostCenter.CostCenter
+
+relationship 2e1f223f-f7da-4372-b6ee-385e9bd72b51
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_224bb1f2-407c-42b6-ba81-eb6b103cca04.Date
+
+relationship deee8453-d43d-1f49-b6bd-820587cd6ccd
+	fromColumn: FactITExpenditure.MonthStart
+	toColumn: DimDate.Date
+
+relationship e792ea56-ce70-48f9-9eb6-9e7d805aabbc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.MonthStart
+	toColumn: LocalDateTable_52ef0b45-450a-478a-b1c5-c68f75bc3bea.Date
+

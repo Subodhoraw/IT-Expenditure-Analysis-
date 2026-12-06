@@ -1,0 +1,242 @@
+table 'cleaned data'
+	lineageTag: 4f8419ce-fc8f-4c78-99ab-a27f7440710b
+
+	column RecordID
+		dataType: int64
+		formatString: 0
+		lineageTag: fbaa9396-a35b-4b07-b0d2-7288d1ab90e7
+		summarizeBy: none
+		sourceColumn: RecordID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 30f079e1-2bdb-44ea-abf9-8318b677428f
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		variation Variation
+			isDefault
+			relationship: a40174ee-0dda-4d34-bb7e-bb76a81426a4
+			defaultHierarchy: LocalDateTable_e8b3074b-7d69-4382-a4ce-3d98c518535b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b608b21-a6cd-4b3a-85ad-38e95dec836a
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 0f474e83-0683-4f6d-ac1d-01388f2ead04
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessArea
+		dataType: string
+		lineageTag: 86b6ccbc-5d94-4aae-bd51-d3eddee59a53
+		summarizeBy: none
+		sourceColumn: BusinessArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITArea
+		dataType: string
+		lineageTag: 90a1a212-3be0-4d15-8dc6-1b59c61e88fc
+		summarizeBy: none
+		sourceColumn: ITArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostElementGroup
+		dataType: string
+		lineageTag: c5b5a893-1b61-4b24-8891-0b38fe031be7
+		summarizeBy: none
+		sourceColumn: CostElementGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCenter
+		dataType: string
+		lineageTag: 02bed25d-a4e8-4b31-9a31-dd566ea310cf
+		summarizeBy: none
+		sourceColumn: CostCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanAmount
+		dataType: double
+		lineageTag: 91091576-d762-46fa-9a0c-24eb658eec8a
+		summarizeBy: sum
+		sourceColumn: PlanAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualAmount
+		dataType: double
+		lineageTag: 9296e5e2-ae12-408e-8f22-63ab1ef63360
+		summarizeBy: sum
+		sourceColumn: ActualAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastAmount
+		dataType: string
+		lineageTag: 26e84ac1-9842-4aae-b3c9-4b9016a4ca66
+		summarizeBy: none
+		sourceColumn: ForecastAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostDriverMetric
+		dataType: string
+		lineageTag: acb14aad-eadf-4ef6-87a4-3aff56328703
+		summarizeBy: none
+		sourceColumn: CostDriverMetric
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostDriverIndex
+		dataType: double
+		lineageTag: 9960a6be-977e-4f7f-9588-6b5c84b76ff7
+		summarizeBy: sum
+		sourceColumn: CostDriverIndex
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostDriverUnit
+		dataType: string
+		lineageTag: b30f73d1-a17f-42c4-9bb0-4ccb0db80ffb
+		summarizeBy: none
+		sourceColumn: CostDriverUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScenarioNote
+		dataType: string
+		lineageTag: c18f3905-d8c1-421b-aaca-95f89c2ecdf5
+		summarizeBy: none
+		sourceColumn: ScenarioNote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual QA Status'
+		dataType: string
+		lineageTag: 59f64a52-740f-4e4a-93fb-0c6d18ccc7d4
+		summarizeBy: none
+		sourceColumn: Actual QA Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast QA Status'
+		dataType: string
+		lineageTag: 044c113a-ba48-40b5-a127-51a32536e8e4
+		summarizeBy: none
+		sourceColumn: Forecast QA Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget QA Status'
+		dataType: string
+		lineageTag: 3b0a4981-f700-48af-ad81-cd05835bedb9
+		summarizeBy: none
+		sourceColumn: Budget QA Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Performance'
+		dataType: string
+		lineageTag: dee4d2a2-6cdc-4f45-9c48-13f2c8d1afcf
+		summarizeBy: none
+		sourceColumn: Budget Performance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Numeric QA'
+		dataType: string
+		lineageTag: fcdb229e-1189-422f-8942-7c848b530df7
+		summarizeBy: none
+		sourceColumn: Actual Numeric QA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'cleaned data' = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Downloads\IT_Expenditure_Practice (1).xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Raw_Data", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"RecordID", Int64.Type}, {"MonthStart", type date}, {"FiscalYear", Int64.Type}, {"Region", type text}, {"BusinessArea", type text}, {"ITArea", type text}, {"CostElementGroup", type text}, {"CostCenter", type text}, {"PlanAmount", type number}, {"ActualAmount", type number}, {"CostDriverMetric", type text}, {"CostDriverIndex", type number}, {"CostDriverUnit", type text}, {"ScenarioNote", type text}}),
+				  #"Removed duplicates" = Table.Distinct(#"Changed column type", {"MonthStart", "Region", "BusinessArea", "ITArea", "CostElementGroup"}),
+				  #"Added custom" = Table.AddColumn(#"Removed duplicates", "Actual QA Status", each if [ActualAmount] <> null then
+				    "Actual Available"
+				
+				else if [MonthStart] < #date(2025, 10, 1) then
+				    "Investigate Missing Historical Actual"
+				
+				else
+				    "Expected Future Blank"),
+				  #"Added custom 1" = Table.AddColumn(#"Added custom", "Forecast QA Status", each if [ForecastAmount] <> null then
+				    "Forecast Available"
+				
+				else if [MonthStart] < #date(2025, 10, 1) then
+				    "Expected Historical Blank"
+				
+				else
+				    "Investigate Missing Future Forecast"),
+				  #"Added custom 2" = Table.AddColumn(#"Added custom 1", "Budget QA Status", each if [PlanAmount] = null then
+				    "Missing Plan"
+				
+				else if [PlanAmount] = 0 then
+				    "Zero Budget"
+				
+				else
+				    "Budget Available"),
+				  #"Added custom 3" = Table.AddColumn(#"Added custom 2", "Budget Performance", each if [ActualAmount] = null then
+				    "Actual Not Available"
+				
+				else if [PlanAmount] = null then
+				    "Plan Not Available"
+				
+				else if [PlanAmount] = 0 and [ActualAmount] > 0 then
+				    "Spend Without Plan"
+				
+				else if [ActualAmount] > [PlanAmount] then
+				    "Overspending"
+				
+				else if [ActualAmount] < [PlanAmount] then
+				    "Underspending"
+				
+				else
+				    "On Budget"),
+				  #"Added custom 4" = Table.AddColumn(#"Added custom 3", "Actual Numeric QA", each if [ActualAmount] = null then
+				    "Missing Actual"
+				
+				else if [ActualAmount] < 0 then
+				    "Negative Amount - Investigate"
+				
+				else
+				    "Valid Amount")
+				in
+				  #"Added custom 4"
+
+	annotation PBI_ResultType = Table
+

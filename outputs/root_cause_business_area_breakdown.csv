@@ -1,0 +1,17 @@
+Case,BusinessArea,Actual,Plan,Variance,VariancePct
+Europe Shared Services,Corporate,466532.73,371269.74,95262.99,0.256587
+Europe Shared Services,Finance,423831.23,336340.73,87490.5,0.260125
+Europe Shared Services,Operations,586743.26,468244.89,118498.37,0.253069
+Europe Shared Services,Sales,515491.39,410075.17,105416.22,0.257066
+APAC Infrastructure Internal Labor,Corporate,113726.91,95375.89,18351.02,0.192407
+APAC Infrastructure Internal Labor,Finance,103129.27,86970.16,16159.11,0.185801
+APAC Infrastructure Internal Labor,Operations,144366.99,121473.83,22893.16,0.188462
+APAC Infrastructure Internal Labor,Sales,125591.86,106376.18,19215.68,0.180639
+North America Software & Licenses,Corporate,77183.17,106883.1,-29699.93,-0.277873
+North America Software & Licenses,Finance,69221.41,96050.77,-26829.36,-0.279325
+North America Software & Licenses,Operations,97201.07,134896.3,-37695.23,-0.279439
+North America Software & Licenses,Sales,85249.1,118000.3,-32751.2,-0.277552
+LATAM Cloud & Infrastructure,Corporate,45060.77,34120.53,10940.24,0.320635
+LATAM Cloud & Infrastructure,Finance,41061.53,30959.65,10101.88,0.326292
+LATAM Cloud & Infrastructure,Operations,58448.88,43776.3,14672.58,0.335172
+LATAM Cloud & Infrastructure,Sales,49712.03,37428.56,12283.47,0.328184

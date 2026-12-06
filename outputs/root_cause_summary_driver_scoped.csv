@@ -1,0 +1,5 @@
+Case,Region,ITArea,CostElementGroup,CostDriverMetric,PeriodStart,PeriodEnd,ObservedRows,Actual,Plan,Variance,VariancePct,AverageCostDriverIndex,Interpretation
+Europe Shared Services,Europe,All,Shared Services,Vendor rate index,2025-05-01,2025-09-30,100,1992598.61,1585930.53,406668.08,0.256422,1.25284,Vendor-rate pressure
+APAC Infrastructure Internal Labor,APAC,Infrastructure,Internal Labor,Labor hours index,2025-07-01,2025-09-30,12,486815.03,410196.06,76618.97,0.186786,1.17258,Higher labor-hour activity
+North America Software & Licenses,North America,Business Applications,Software & Licenses,Active license utilization,2025-04-01,2025-09-30,24,328854.75,455830.47,-126975.72,-0.278559,0.63125,Low active-license utilization
+LATAM Cloud & Infrastructure,LATAM,Infrastructure,Cloud & Infrastructure,Cloud consumption index,2025-08-01,2025-09-30,8,194283.21,146285.04,47998.17,0.328114,1.32862,Elevated cloud consumption
