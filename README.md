@@ -164,23 +164,6 @@ Open `notebooks/IT_Expenditure_EDA.ipynb` in Jupyter or upload it to Google Cola
 
 The Power BI report was built interactively in Power BI Desktop, but the `.pbix`/`.pbip` source file is not included in this package because it has not been uploaded to this workspace. Save your report as a Power BI Project (`.pbip`) into `powerbi/` (recommended for Git versioning), or add your `.pbix` if you prefer a single-file handoff. Follow [`powerbi/README.md`](powerbi/README.md).
 
-## Publish to GitHub
-
-Create an empty repository named `it-expenditure-analysis`, then from this project directory run:
-
-```bash
-git init
-git add .
-git status
-git diff --cached
-git commit -m "Initial commit: synthetic IT expenditure Power BI case study"
-git branch -M main
-git remote add origin https://github.com/<YOUR-USERNAME>/it-expenditure-analysis.git
-git push -u origin main
-```
-
-Replace `<YOUR-USERNAME>` with your GitHub username. A detailed beginner-friendly guide and pre-publication checklist are in `docs/github_workflow.md` and `docs/publish_checklist.md`.
-
 ---
 
 **Portfolio note:** This repository is a synthetic analytical case study. Clearly label all results as fictional when discussing the project in interviews or on a resume.
